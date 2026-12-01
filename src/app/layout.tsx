@@ -1,33 +1,77 @@
-import type {Metadata} from 'next';
-import './globals.css';
-import { Toaster } from "@/components/ui/toaster"
-import { Chatbot } from '@/components/chatbot';
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { person } from "@/content/profile";
+import "./globals.css";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+const description =
+  "AI Engineer building agents, RAG systems and LLM inference that hold up in production. Previously Boeing, Souloxy and PerkFlow; first place at the Anthropic Claude Builders Hackathon 2026.";
 
 export const metadata: Metadata = {
-  title: 'Vikas Ravikumar Karjigi',
-  description: 'A modern, responsive personal portfolio website.',
+  metadataBase: new URL(person.site),
+  title: { default: `${person.name} · AI Engineer`, template: `%s · ${person.name}` },
+  description,
+  keywords: [
+    "Vikas Karjigi",
+    "AI Engineer",
+    "Data Scientist",
+    "Forward Deployed Engineer",
+    "Solutions Engineer",
+    "Software Engineer",
+    "RAG",
+    "LLM",
+    "MCP",
+    "LangGraph",
+  ],
+  authors: [{ name: person.name, url: person.site }],
+  openGraph: {
+    type: "website",
+    url: person.site,
+    title: `${person.name} · AI Engineer`,
+    description,
+    siteName: person.name,
+  },
+  twitter: { card: "summary_large_image", title: `${person.name} · AI Engineer`, description },
+  appleWebApp: { title: "Vikas", statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#08080a",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  jobTitle: "AI Engineer",
+  url: person.site,
+  email: `mailto:${person.email}`,
+  sameAs: [person.linkedin, person.github],
+  alumniOf: ["Illinois Institute of Technology", "RV College of Engineering"],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased relative">
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
-           <div className="absolute inset-0 bg-background" />
-           <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/20 via-40% to-primary/10" />
-        </div>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+      <body className="grain font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
-        <Chatbot />
-        <Toaster />
       </body>
     </html>
   );

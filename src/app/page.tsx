@@ -1,29 +1,28 @@
-import { Header } from "@/components/header";
-import { AboutMe } from "@/components/sections/about-me";
-import { Hero } from "@/components/sections/hero";
-import { Certifications } from "@/components/sections/certifications";
-import { Contact } from "@/components/sections/contact";
-import { Education } from "@/components/sections/education";
-import { Experience } from "@/components/sections/experience";
-import { Projects } from "@/components/sections/projects";
-import { TechStacks } from "@/components/sections/tech-stacks";
-import { Footer } from "@/components/footer";
+import { Chat } from "@/components/chat";
+import { CommandPalette } from "@/components/command-palette";
+import { Experience } from "@/components/experience";
+import { Hero } from "@/components/hero";
+import { Nav } from "@/components/nav";
+import { Projects } from "@/components/projects";
+import { About, Awards, Contact, Footer, Toolbox } from "@/components/sections";
+import { LensProvider } from "@/components/ui";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen w-full flex-col">
-      <Header />
-      <main className="flex flex-col">
+    <LensProvider>
+      <Nav />
+      <main>
         <Hero />
-        <AboutMe />
-        <TechStacks />
         <Experience />
         <Projects />
-        <Education />
-        <Certifications />
+        <Awards />
+        <About />
+        <Toolbox />
         <Contact />
       </main>
       <Footer />
-    </div>
+      <Chat />
+      <CommandPalette />
+    </LensProvider>
   );
 }
