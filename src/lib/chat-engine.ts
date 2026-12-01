@@ -34,12 +34,15 @@ const jobLine = (j: Job) => `**${j.title}** at ${j.company} (${j.dates})`;
 
 /* ---------- entities ---------- */
 
+const job = (name: string) => jobs.find((j) => j.company === name)!;
+const current = jobs.filter((j) => j.current);
+
 const companyAliases: { job: Job; words: string[] }[] = [
-  { job: jobs[0], words: ["openai", "open ai", "apex", "apex systems", "data specialist", "robot", "robotics"] },
-  { job: jobs[1], words: ["perkflow", "perk flow", "slack agent", "slack bot", "gemma", "modal"] },
-  { job: jobs[2], words: ["iit", "illinois tech", "illinois institute", "research", "forecasting", "gpu cluster", "ddp"] },
-  { job: jobs[3], words: ["souloxy", "clinical", "healthcare", "medical", "guidelines"] },
-  { job: jobs[4], words: ["boeing", "aerospace"] },
+  { job: job("OpenAI"), words: ["openai", "open ai", "apex", "apex systems", "data specialist", "robot", "robotics"] },
+  { job: job("PerkFlow"), words: ["perkflow", "perk flow", "slack agent", "slack bot", "gemma", "modal"] },
+  { job: job("Illinois Institute of Technology"), words: ["iit", "illinois tech", "illinois institute", "research", "forecasting", "gpu cluster", "ddp"] },
+  { job: job("Souloxy"), words: ["souloxy", "clinical", "healthcare", "medical", "guidelines"] },
+  { job: job("The Boeing Company"), words: ["boeing", "aerospace"] },
 ];
 
 const projectAliases: { name: string; words: string[] }[] = [
@@ -110,9 +113,8 @@ function findSkill(skill: string, words: string[]): Hit[] {
 const summary = () =>
   `${person.name} is an AI Engineer with 3+ years of experience. He builds agents, RAG systems and self hosted LLM inference, along with the evals and guardrails that make them safe to rely on.\n\n` +
   bullets([
-    jobLine(jobs[0]),
-    jobLine(jobs[1]),
-    `Previously: AI Engineer at Souloxy, Machine Learning Engineer at Illinois Tech, Software Engineer at Boeing`,
+    ...current.map((j) => `Now: ${jobLine(j)}`),
+    `Previously: Data Specialist (contract) at OpenAI, AI Engineer at Souloxy, Machine Learning Engineer at Illinois Tech, Software Engineer at Boeing`,
     `First Place, Best Overall at the Anthropic Claude Builders Hackathon 2026`,
     `M.A.S. in Data Science from Illinois Tech, GPA 4.0`,
   ]);
@@ -125,7 +127,7 @@ const projectAnswer = (name: string) => {
   return (
     `**${p.name}**${p.tag ? ` (${p.tag})` : ""}\n${p.oneLiner} ${p.story}\n\n` +
     bullets(p.results.map((r) => `${r.value} ${r.label}`)) +
-    `\n\nStack: ${p.stack.join(", ")}. The code isn't public yet, but he's happy to walk through it.`
+    `\n\nStack: ${p.stack.join(", ")}. ${p.links?.code ? `Code: ${p.links.code}` : "The code isn't public yet, but he's happy to walk through it."}${p.links?.live ? `\nLive demo: ${p.links.live}` : ""}`
   );
 };
 
@@ -188,7 +190,7 @@ export function answer(raw: string): Reply | null {
   if (has(q, ["relocate", "relocation", "relocating", "move", "remote", "hybrid", "onsite", "on site", "location", "based", "where does", "where is", "live", "city"])) {
     return {
       source: "rules",
-      text: "Vikas is currently working with PerkFlow and OpenAI, both based in San Francisco, and he's open to relocating.",
+      text: "Vikas is currently an AI Engineer at PerkFlow in San Francisco, and he's open to relocating.",
       followUps: ["Is Vikas open to new roles?", "How do I contact Vikas?"],
     };
   }
@@ -295,11 +297,11 @@ ${bullets(toolbox.map((t) => `**${t.key}**: ${t.items.join(", ")}`))}`,
     };
   }
 
-  if (has(q, ["now", "current", "currently", "today", "these days", "presently", "right now"])) {
+  if (has(q, ["now", "current", "currently", "today", "these days", "presently", "right now", "working on"])) {
     return {
       source: "rules",
-      text: `Right now Vikas is:\n${bullets([jobLine(jobs[0]), jobLine(jobs[1])])}\n\nAt PerkFlow the work is agents and self hosted LLM inference. At OpenAI it's tooling that keeps robot sensor data clean.`,
-      followUps: ["Tell me about PerkFlow", "Tell me about OpenAI"],
+      text: `Right now Vikas is an AI Engineer at **PerkFlow** (since Feb 2026), building agents, self hosted LLM inference and experiments. He also recently wrapped up a data contract at OpenAI (Aug to Nov 2026) working on robot sensor data.`,
+      followUps: ["Tell me about PerkFlow", "What did he do at OpenAI?"],
     };
   }
 

@@ -65,7 +65,20 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+    >
+      <head>
+        {/* Apply the saved theme before first paint so there is no flash. Dark is the default. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="grain font-sans antialiased">
         <script
           type="application/ld+json"

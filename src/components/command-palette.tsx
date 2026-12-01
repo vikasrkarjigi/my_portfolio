@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { person, roles } from "@/content/profile";
+import { setTheme } from "./theme-toggle";
 import { openChat, useLens } from "./ui";
 
 type Item = { label: string; hint: string; run: () => void };
@@ -33,6 +34,12 @@ export function CommandPalette() {
         },
       })),
       { label: "Ask my AI a question", hint: "Chat", run: () => openChat() },
+      {
+        label: "Toggle light / dark theme",
+        hint: "Theme",
+        run: () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"),
+      },
+      { label: "OpsLens live demo", hint: "Link", run: () => window.open("https://opslens-mcp.vercel.app", "_blank") },
       { label: "Copy email address", hint: person.email, run: () => void navigator.clipboard?.writeText(person.email) },
       { label: "LinkedIn", hint: "Link", run: () => window.open(person.linkedin, "_blank") },
       { label: "GitHub", hint: "Link", run: () => window.open(person.github, "_blank") },
@@ -118,7 +125,7 @@ export function CommandPalette() {
                     onMouseEnter={() => setI(k)}
                     onClick={() => choose(x)}
                     className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm ${
-                      k === i ? "bg-white/[0.07] text-ink" : "text-muted"
+                      k === i ? "bg-ink/[0.07] text-ink" : "text-muted"
                     }`}
                   >
                     {x.label}

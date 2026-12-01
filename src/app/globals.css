@@ -1,20 +1,67 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #08080a;
-  --color-surface: #0f0f12;
-  --color-surface-2: #16161b;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
-  --color-ink: #ededef;
-  --color-muted: #a1a1aa;
-  --color-dim: #71717a;
-  --color-ember: #ff7a45;
-  --color-ember-soft: rgb(255 122 69 / 0.14);
-  --color-mint: #6ee7b7;
-  --color-sky: #7dd3fc;
-  --color-rose: #fb7185;
+/* Theme tokens. Dark is the default; [data-theme="light"] swaps every color. */
+:root,
+:root[data-theme="dark"] {
+  --bg: #08080a;
+  --surface: #0f0f12;
+  --surface-2: #16161b;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --ink: #ededef;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  --ember: #ff7a45;
+  --ember-soft: rgb(255 122 69 / 0.14);
+  --mint: #6ee7b7;
+  --sky: #7dd3fc;
+  --rose: #fb7185;
+  --amber: #fcd34d;
+  --grid: rgb(255 255 255 / 0.04);
+  --grain: 0.05;
+  --glow: 0.15;
+  color-scheme: dark;
+}
 
+:root[data-theme="light"] {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece6;
+  --line: rgb(20 20 25 / 0.09);
+  --line-strong: rgb(20 20 25 / 0.17);
+  --ink: #121214;
+  --muted: #4f4f57;
+  --dim: #74747d;
+  --ember: #e4561c;
+  --ember-soft: rgb(228 86 28 / 0.1);
+  --mint: #0f9f6e;
+  --sky: #0277b8;
+  --rose: #e11d48;
+  --amber: #b45309;
+  --grid: rgb(0 0 0 / 0.05);
+  --grain: 0.03;
+  --glow: 0.1;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-ember: var(--ember);
+  --color-ember-soft: var(--ember-soft);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
+  --color-amber: var(--amber);
+}
+
+@theme {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
@@ -34,7 +81,6 @@
 
 @layer base {
   html {
-    color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
@@ -50,8 +96,8 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: rgb(255 122 69 / 0.35);
-    color: #fff;
+    background: color-mix(in srgb, var(--ember) 35%, transparent);
+    color: var(--ink);
   }
   :focus-visible {
     outline: 2px solid var(--color-ember);
@@ -67,14 +113,14 @@
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.05;
+  opacity: var(--grain);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
@@ -93,17 +139,24 @@
   z-index: -1;
   opacity: 0;
   transition: opacity 0.3s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 122 69 / 0.1), transparent 60%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--ember) 10%, transparent), transparent 60%);
 }
 .spotlight:hover::before {
   opacity: 1;
 }
 
-.text-gradient {
-  background: linear-gradient(180deg, #fff 0%, #a1a1aa 120%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Theme switch: the new theme grows out of the toggle as a circle (View Transitions). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0%)); }
+  to { clip-path: circle(var(--tr, 150vmax) at var(--tx, 50%) var(--ty, 0%)); }
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }

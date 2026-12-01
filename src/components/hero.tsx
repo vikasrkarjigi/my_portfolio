@@ -50,7 +50,7 @@ export function Hero() {
             </a>
             <button
               onClick={() => openChat()}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-sm text-ink transition-colors hover:bg-white/[0.04]"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-sm text-ink transition-colors hover:bg-ink/[0.04]"
             >
               <span className="size-1.5 rounded-full bg-ember" />
               Ask my AI anything about me

@@ -35,7 +35,7 @@ export function About() {
           <div className="relative mx-auto aspect-square w-full max-w-[340px]">
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-ember/40 via-transparent to-sky/30 blur-2xl" />
             <div className="relative h-full w-full overflow-hidden rounded-full border border-line-strong">
-              <Image src="/vikas.jpg" alt="Portrait of Vikas Ravikumar Karjigi" fill sizes="340px" className="object-cover" priority={false} />
+              <Image src="/vikas-portrait.jpg" alt="Portrait of Vikas Ravikumar Karjigi" fill sizes="340px" className="object-cover" />
             </div>
             <span className="absolute right-2 bottom-6 rounded-full border border-line bg-bg/80 px-3 py-1.5 font-mono text-[11px] text-muted backdrop-blur sm:right-0">
               ♟ chess · 🎸 guitar
@@ -52,8 +52,8 @@ export function About() {
             </p>
             <p>
               In 2024 I moved to Chicago for a Master&apos;s in Data Science at Illinois Tech and finished with a 4.0. Along the
-              way I trained forecasting models on a GPU cluster, built a clinical assistant at Souloxy, and started building
-              agents at PerkFlow. Today I also work on robot sensor data as a contractor at OpenAI.
+              way I trained forecasting models on a GPU cluster, built a clinical assistant at Souloxy, and wrapped up a contract at
+              OpenAI keeping robot sensor data clean. Today I build agents and self hosted LLM inference at PerkFlow.
             </p>
             <p className="text-muted">
               The thread through all of it: I like the unglamorous part of AI. The eval set, the guardrail, the boring service that
@@ -87,7 +87,7 @@ export function Toolbox() {
         <div className="overflow-hidden rounded-3xl border border-line bg-surface/80">
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
             <span className="size-2.5 rounded-full bg-rose/70" />
-            <span className="size-2.5 rounded-full bg-amber-300/70" />
+            <span className="size-2.5 rounded-full bg-amber/70" />
             <span className="size-2.5 rounded-full bg-mint/70" />
             <span className="ml-3 font-mono text-xs text-dim">vikas.py</span>
           </div>
@@ -170,7 +170,7 @@ export function Contact() {
             </a>
             <button
               onClick={copy}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 font-mono text-xs text-ink transition-colors hover:bg-white/[0.04]"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 font-mono text-xs text-ink transition-colors hover:bg-ink/[0.04]"
               aria-live="polite"
             >
               {copied ? "Copied ✓" : person.email}
