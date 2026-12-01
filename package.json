@@ -2,6 +2,13 @@
   "name": "vikas-karjigi-portfolio",
   "version": "2.0.0",
   "private": true,
+  "description": "Portfolio of Vikas Ravikumar Karjigi, AI Engineer: hiring lens, agent trace hero, profile-only assistant, light and dark themes.",
+  "homepage": "https://vkarjigi-portfolio.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vikasrkarjigi/my_portfolio.git"
+  },
+  "author": "Vikas Ravikumar Karjigi <vikasravikarjigi26@gmail.com>",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

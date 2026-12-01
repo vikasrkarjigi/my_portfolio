@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { person, roles } from "@/content/profile";
 import { setTheme } from "./theme-toggle";
-import { openChat, useLens } from "./ui";
+import { openChat } from "@/lib/events";
+import { useLens } from "@/lib/lens";
 
 type Item = { label: string; hint: string; run: () => void };
 

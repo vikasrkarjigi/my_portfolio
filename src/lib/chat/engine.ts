@@ -14,7 +14,7 @@ import {
   toolbox,
   type Job,
   type RoleId,
-} from "../content/profile";
+} from "@/content/profile";
 
 export type Reply = { text: string; followUps?: string[]; source: "rules" | "ai" | "guard" };
 

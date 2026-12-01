@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { answer, notFound, starterQuestions, type Reply } from "@/lib/chat-engine";
+import { answer, notFound, starterQuestions, type Reply } from "@/lib/chat/engine";
 
 type Msg = { role: "user" | "assistant"; text: string; source?: Reply["source"]; followUps?: string[] };
 
@@ -39,7 +39,7 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-export function Chat() {
+export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([greeting]);
   const [input, setInput] = useState("");
@@ -125,7 +125,7 @@ export function Chat() {
             style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "max(1rem, env(safe-area-inset-bottom))" }}
             aria-label="Ask Vikas's AI assistant"
           >
-            <Image src="/avatar.jpg" alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-ember/70" />
+            <Image src="/images/avatar.jpg" alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-ember/70" />
             <span className="text-sm text-ink">Ask about me</span>
           </motion.button>
         )}
@@ -146,7 +146,7 @@ export function Chat() {
               className="flex items-center gap-3 border-b border-line px-4 pb-3 sm:pt-3"
               style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
             >
-              <Image src="/avatar.jpg" alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-ember/70" />
+              <Image src="/images/avatar.jpg" alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-ember/70" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-ink">Ask about Vikas</p>
                 <p className="flex items-center gap-1.5 text-[11px] text-dim">

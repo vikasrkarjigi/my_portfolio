@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { person } from "@/content/profile";
 import { ThemeToggle } from "./theme-toggle";
-import { openChat, openPalette } from "./ui";
+import { openChat, openPalette } from "@/lib/events";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -60,7 +60,7 @@ export function Nav() {
           <a href="#top" className="group flex min-h-11 items-center gap-2.5 pl-1" aria-label="Back to top">
             <span className="relative">
               <Image
-                src="/avatar.jpg"
+                src="/images/avatar.jpg"
                 alt=""
                 width={36}
                 height={36}

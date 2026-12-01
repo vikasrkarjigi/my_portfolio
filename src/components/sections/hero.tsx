@@ -3,8 +3,8 @@
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { jobs, person, stats } from "@/content/profile";
-import { AgentTrace } from "./agent-trace";
-import { openChat } from "./ui";
+import { AgentTrace } from "@/components/visuals/agent-trace";
+import { openChat } from "@/lib/events";
 
 const rise = (d: number) => ({
   initial: { opacity: 0, y: 28, filter: "blur(8px)" },

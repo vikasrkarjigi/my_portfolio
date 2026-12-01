@@ -1,15 +1,19 @@
-import { Chat } from "@/components/chat";
-import { CommandPalette } from "@/components/command-palette";
-import { Experience } from "@/components/experience";
-import { Hero } from "@/components/hero";
-import { Nav } from "@/components/nav";
-import { Projects } from "@/components/projects";
-import { About, Awards, Contact, Footer, Toolbox } from "@/components/sections";
-import { LensProvider } from "@/components/ui";
+import { ChatWidget } from "@/components/chat/chat-widget";
+import { CommandPalette } from "@/components/layout/command-palette";
+import { Footer } from "@/components/layout/footer";
+import { Nav } from "@/components/layout/nav";
+import { Providers } from "@/components/providers";
+import { About } from "@/components/sections/about";
+import { Awards } from "@/components/sections/awards";
+import { Contact } from "@/components/sections/contact";
+import { Experience } from "@/components/sections/experience";
+import { Hero } from "@/components/sections/hero";
+import { Projects } from "@/components/sections/projects";
+import { Toolbox } from "@/components/sections/toolbox";
 
 export default function Home() {
   return (
-    <LensProvider>
+    <Providers>
       <Nav />
       <main>
         <Hero />
@@ -21,8 +25,8 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <Chat />
+      <ChatWidget />
       <CommandPalette />
-    </LensProvider>
+    </Providers>
   );
 }
