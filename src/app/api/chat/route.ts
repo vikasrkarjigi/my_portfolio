@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { systemPrompt } from "@/lib/profile-context";
+import { systemPrompt } from "@/lib/chat/system-prompt";
 
 // Only reached when the in-browser rule engine can't answer. Without an API key
 // the site still works; the client shows its "ask Vikas directly" reply.

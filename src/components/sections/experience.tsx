@@ -3,7 +3,8 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { earlier, jobs, roles, type Job } from "@/content/profile";
-import { Chip, Reveal, SectionHeading, SpotlightCard, useLens } from "./ui";
+import { Chip, Reveal, SectionHeading, SpotlightCard } from "@/components/ui";
+import { useLens } from "@/lib/lens";
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 // "Aug 2026 to Nov 2026" -> "Aug to Nov 2026"; "Feb 2026 to Present" -> "2026 to now"
