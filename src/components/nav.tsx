@@ -152,8 +152,8 @@ export function Nav() {
               ))}
             </ul>
             <div className="pb-safe mt-auto flex gap-3 pt-8">
-              <a href={person.resume} target="_blank" className="flex min-h-12 flex-1 items-center justify-center rounded-full border border-line text-sm">
-                Resume
+              <a href={person.linkedin} target="_blank" rel="noreferrer" className="flex min-h-12 flex-1 items-center justify-center rounded-full border border-line text-sm">
+                LinkedIn
               </a>
               <a href={`mailto:${person.email}`} className="flex min-h-12 flex-1 items-center justify-center rounded-full bg-ink text-sm font-medium text-bg">
                 Email me

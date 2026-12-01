@@ -34,7 +34,6 @@ export function CommandPalette() {
       })),
       { label: "Ask my AI a question", hint: "Chat", run: () => openChat() },
       { label: "Copy email address", hint: person.email, run: () => void navigator.clipboard?.writeText(person.email) },
-      { label: "Open resume (PDF)", hint: "Link", run: () => window.open(person.resume, "_blank") },
       { label: "LinkedIn", hint: "Link", run: () => window.open(person.linkedin, "_blank") },
       { label: "GitHub", hint: "Link", run: () => window.open(person.github, "_blank") },
     ],

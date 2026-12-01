@@ -9,7 +9,7 @@ type Msg = { role: "user" | "assistant"; text: string; source?: Reply["source"];
 const greeting: Msg = {
   role: "assistant",
   source: "rules",
-  text: "Hi! I'm Vikas's assistant. I can tell you about Vikas's work, projects, skills, awards and how to get in touch. What would you like to know?",
+  text: "Hi! I'm Vikas's assistant. I can tell you about his work, projects, skills, awards and how to reach him. What would you like to know?",
   followUps: starterQuestions,
 };
 

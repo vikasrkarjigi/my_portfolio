@@ -48,7 +48,6 @@ export const person = {
   email: "vikasravikarjigi26@gmail.com",
   linkedin: "https://www.linkedin.com/in/vikasrkarjigi/",
   github: "https://github.com/vikasrkarjigi",
-  resume: "/Vikas_Karjigi_Resume.pdf",
   site: "https://vkarjigi-portfolio.vercel.app",
   status: "Open to new roles · Happy to relocate",
 };

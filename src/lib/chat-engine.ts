@@ -108,7 +108,7 @@ function findSkill(skill: string, words: string[]): Hit[] {
 /* ---------- answers ---------- */
 
 const summary = () =>
-  `${person.name} is an AI Engineer with 3+ years of experience. Vikas builds agents, RAG systems and self hosted LLM inference, along with the evals and guardrails that make them safe to rely on.\n\n` +
+  `${person.name} is an AI Engineer with 3+ years of experience. He builds agents, RAG systems and self hosted LLM inference, along with the evals and guardrails that make them safe to rely on.\n\n` +
   bullets([
     jobLine(jobs[0]),
     jobLine(jobs[1]),
@@ -125,7 +125,7 @@ const projectAnswer = (name: string) => {
   return (
     `**${p.name}**${p.tag ? ` (${p.tag})` : ""}\n${p.oneLiner} ${p.story}\n\n` +
     bullets(p.results.map((r) => `${r.value} ${r.label}`)) +
-    `\n\nStack: ${p.stack.join(", ")}. The code isn't public yet, but Vikas is happy to walk through it.`
+    `\n\nStack: ${p.stack.join(", ")}. The code isn't public yet, but he's happy to walk through it.`
   );
 };
 
@@ -155,15 +155,15 @@ export function answer(raw: string): Reply | null {
   if (has(q, OFF_TOPIC) && !mentionsCompany && !mentionsProject) {
     return {
       source: "guard",
-      text: "I only answer questions about Vikas: work, projects, skills and how to get in touch. Try one of these:",
-      followUps: ["What does Vikas do?", "Tell me about OpsLens", "Is Vikas a fit for AI Engineer roles?"],
+      text: "I only answer questions about Vikas: his work, projects, skills and how to reach him. Try one of these:",
+      followUps: ["What does Vikas do?", "Tell me about OpsLens", "Is he a fit for AI Engineer roles?"],
     };
   }
 
   if (/^ (hi|hello|hey|yo|hola|namaste|good (morning|afternoon|evening))( there)? $/.test(q)) {
     return {
       source: "rules",
-      text: "Hi! I'm Vikas's assistant. Ask me about Vikas's experience, projects, skills, awards or how to get in touch.",
+      text: "Hi! I'm Vikas's assistant. Ask me about his experience, projects, skills, awards or how to reach him.",
       followUps: ["Give me the 30 second summary", "What is Vikas working on now?", "How do I contact Vikas?"],
     };
   }
@@ -178,17 +178,17 @@ export function answer(raw: string): Reply | null {
   if (has(q, ["visa", "sponsorship", "sponsor", "h1b", "h 1b", "opt", "stem opt", "green card", "citizen", "work authorization", "authorized"])) {
     return {
       source: "rules",
-      text: `I don't have Vikas's work authorization details, and I'd rather not guess. Please ask directly at ${person.email}.`,
+      text: `I don't have his work authorization details, and I'd rather not guess. Please ask him directly at ${person.email}.`,
     };
   }
   if (has(q, ["phone", "number", "call him", "whatsapp", "mobile"])) {
-    return { source: "rules", text: `Email is the best way to reach Vikas: ${person.email}. The phone number is on the resume.` };
+    return { source: "rules", text: `Email is the best way to reach him: ${person.email}.` };
   }
 
   if (has(q, ["relocate", "relocation", "relocating", "move", "remote", "hybrid", "onsite", "on site", "location", "based", "where does", "where is", "live", "city"])) {
     return {
       source: "rules",
-      text: "Vikas is currently working with PerkFlow and OpenAI, both based in San Francisco, and is open to relocating.",
+      text: "Vikas is currently working with PerkFlow and OpenAI, both based in San Francisco, and he's open to relocating.",
       followUps: ["Is Vikas open to new roles?", "How do I contact Vikas?"],
     };
   }
@@ -200,18 +200,21 @@ export function answer(raw: string): Reply | null {
   if (has(q, ["contact", "email", "reach", "get in touch", "linkedin", "github", "connect", "message him", "hire him", "interview"])) {
     return {
       source: "rules",
-      text: `The fastest way is email: ${person.email}\n\n${bullets([`LinkedIn: ${person.linkedin}`, `GitHub: ${person.github}`, `Resume: ${person.site}${person.resume}`])}`,
+      text: `The fastest way is email: ${person.email}\n\n${bullets([`LinkedIn: ${person.linkedin}`, `GitHub: ${person.github}`])}`,
     };
   }
   if (has(q, ["resume", "cv", "pdf"])) {
-    return { source: "rules", text: `Here's the resume: ${person.site}${person.resume}\nThere's also a Resume link at the bottom of this page.` };
+    return {
+      source: "rules",
+      text: `Vikas shares his resume directly so you get the version that fits your role. Email him at ${person.email} and he'll send it over.`,
+    };
   }
 
   if (has(q, ["available", "availability", "open to", "looking for", "job search", "notice period", "start date", "when can", "open for"])) {
     return {
       source: "rules",
-      text: `Yes, Vikas is open to new roles as an ${roles.map((r) => r.label).join(", ")}. Vikas is happy to relocate. For timing and start dates, email ${person.email}.`,
-      followUps: roles.slice(0, 3).map((r) => `Why is Vikas a fit for ${r.label}?`),
+      text: `Yes, Vikas is open to new roles as an ${roles.map((r) => r.label).join(", ")}. He's happy to relocate. For timing and start dates, email him at ${person.email}.`,
+      followUps: roles.slice(0, 3).map((r) => `Why is he a fit for ${r.label}?`),
     };
   }
 
@@ -248,15 +251,15 @@ export function answer(raw: string): Reply | null {
   }
 
   if (has(q, ["hobby", "hobbies", "fun", "free time", "outside work", "chess", "guitar", "interests", "personal"])) {
-    return { source: "rules", text: "Away from work, Vikas plays chess and guitar." };
+    return { source: "rules", text: "Away from work, he plays chess and guitar." };
   }
 
   if (has(q, ["lead", "leadership", "mentor", "mentoring", "manage", "managed", "team"])) {
     return {
       source: "rules",
       text: bullets([
-        "At PerkFlow, Vikas led and mentored 3 engineers to ship the company's Slack agent.",
-        "At Boeing, a shared evaluation framework Vikas built was adopted by five teams across three programs.",
+        "At PerkFlow he led and mentored 3 engineers to ship the company's Slack agent.",
+        "At Boeing his shared evaluation framework was adopted by five teams across three programs.",
         `At Illinois Tech: ${earlier[0].note}`,
       ]),
     };
@@ -273,21 +276,21 @@ export function answer(raw: string): Reply | null {
       if (hits.length) {
         return {
           source: "rules",
-          text: `Yes. ${skill} shows up across Vikas's work:\n${bullets(hits.slice(0, 3).map((h) => `${h.where}: ${h.text}`))}`,
+          text: `Yes. ${skill} shows up across his work:\n${bullets(hits.slice(0, 3).map((h) => `${h.where}: ${h.text}`))}`,
         };
       }
-      return { source: "rules", text: `Yes, ${skill} is in Vikas's toolbox. Ask about a company or project for specifics.` };
+      return { source: "rules", text: `Yes, ${skill} is in his toolbox. Ask about a company or project for specifics.` };
     }
   }
   const tool = toolbox.flatMap((t) => t.items).find((x) => q.includes(` ${x.toLowerCase()} `));
-  if (tool) return { source: "rules", text: `Yes, ${tool} is in Vikas's toolbox.` };
+  if (tool) return { source: "rules", text: `Yes, ${tool} is in his toolbox.` };
 
   // "does he know Rust" for something not in the profile: say so instead of guessing.
   const asked = q.match(/ (?:know|knows|use|uses|used|using|experience with|experience in|familiar with|worked with|work with) ([a-z0-9+#.]+) /);
   if (asked && !["the", "a", "an", "any", "it", "about", "him", "vikas"].includes(asked[1])) {
     return {
       source: "rules",
-      text: `${asked[1][0].toUpperCase()}${asked[1].slice(1)} isn't something Vikas lists. Here's what is:
+      text: `${asked[1][0].toUpperCase()}${asked[1].slice(1)} isn't something he lists. Here's what is:
 ${bullets(toolbox.map((t) => `**${t.key}**: ${t.items.join(", ")}`))}`,
     };
   }
@@ -303,7 +306,7 @@ ${bullets(toolbox.map((t) => `**${t.key}**: ${t.items.join(", ")}`))}`,
   if (has(q, ["before that", "previous", "previously", "earlier", "past", "history", "career", "experience", "worked", "jobs", "work", "background", "timeline", "years"])) {
     return {
       source: "rules",
-      text: `3+ years across five teams:\n${bullets(jobs.map(jobLine))}\n\nEarlier, Vikas was a ${earlier[1].title} at ${earlier[1].org} and a ${earlier[0].title} at Illinois Tech.`,
+      text: `3+ years across five teams:\n${bullets(jobs.map(jobLine))}\n\nEarlier he was a ${earlier[1].title} at ${earlier[1].org} and a ${earlier[0].title} at Illinois Tech.`,
       followUps: ["Tell me about Boeing", "Tell me about Souloxy"],
     };
   }

@@ -179,7 +179,6 @@ export function Contact() {
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted">
             <a href={person.linkedin} target="_blank" rel="noreferrer" className="min-h-11 py-3 hover:text-ink">LinkedIn ↗</a>
             <a href={person.github} target="_blank" rel="noreferrer" className="min-h-11 py-3 hover:text-ink">GitHub ↗</a>
-            <a href={person.resume} target="_blank" className="min-h-11 py-3 hover:text-ink">Resume (PDF) ↗</a>
             <button onClick={() => openChat()} className="min-h-11 py-3 hover:text-ink">Ask my AI ↗</button>
           </div>
         </Reveal>
