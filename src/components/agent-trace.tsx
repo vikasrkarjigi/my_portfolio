@@ -42,7 +42,7 @@ const scenarios: { id: string; label: string; where: string; lines: Line[] }[] =
       { kind: "tool", text: "restart_asset", meta: "requested by ops agent" },
       { kind: "block", text: "safety_gateway", meta: "BLOCKED · needs human sign off" },
       { kind: "ok", text: "CAPA drafted for approval", meta: "audited" },
-      { kind: "note", text: "4 / 4 adversarial inputs blocked" },
+      { kind: "note", text: "every call audited · 0 false positives" },
     ],
   },
 ];
@@ -51,7 +51,7 @@ const glyph: Record<Line["kind"], { sym: string; cls: string }> = {
   user: { sym: "›", cls: "text-ink" },
   tool: { sym: "→", cls: "text-sky" },
   ok: { sym: "✓", cls: "text-mint" },
-  warn: { sym: "↻", cls: "text-amber-300" },
+  warn: { sym: "↻", cls: "text-amber" },
   block: { sym: "■", cls: "text-rose" },
   note: { sym: "#", cls: "text-dim" },
 };
@@ -95,9 +95,9 @@ export function AgentTrace() {
       className="relative w-full overflow-hidden rounded-3xl border border-line bg-surface/90 shadow-[0_40px_120px_-40px_rgb(255_122_69/0.35)] backdrop-blur"
     >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="size-2.5 rounded-full bg-white/10" />
-        <span className="size-2.5 rounded-full bg-white/10" />
-        <span className="size-2.5 rounded-full bg-white/10" />
+        <span className="size-2.5 rounded-full bg-ink/10" />
+        <span className="size-2.5 rounded-full bg-ink/10" />
+        <span className="size-2.5 rounded-full bg-ink/10" />
         <span className="ml-2 truncate font-mono text-[11px] text-dim">trace · {sc.where}</span>
         <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-mint">
           <span className="size-1.5 animate-pulse-dot rounded-full bg-mint" /> live
@@ -112,7 +112,7 @@ export function AgentTrace() {
             aria-selected={i === s}
             onClick={() => pick(i)}
             className={`min-h-9 shrink-0 rounded-full px-3 font-mono text-[11px] transition-colors ${
-              i === s ? "bg-white/[0.08] text-ink" : "text-dim hover:text-muted"
+              i === s ? "bg-ink/[0.08] text-ink" : "text-dim hover:text-muted"
             }`}
           >
             {x.label}
@@ -144,8 +144,8 @@ export function AgentTrace() {
                         : l.kind === "ok"
                           ? "bg-mint/10 text-mint"
                           : l.kind === "warn"
-                            ? "bg-amber-300/10 text-amber-300"
-                            : "bg-white/[0.05] text-dim"
+                            ? "bg-amber/10 text-amber"
+                            : "bg-ink/[0.05] text-dim"
                     }`}
                   >
                     {l.meta}

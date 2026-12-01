@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { answer, notFound, starterQuestions, type Reply } from "@/lib/chat-engine";
 
@@ -124,7 +125,7 @@ export function Chat() {
             style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "max(1rem, env(safe-area-inset-bottom))" }}
             aria-label="Ask Vikas's AI assistant"
           >
-            <span className="grid size-9 place-items-center rounded-full bg-ember font-serif text-lg text-bg italic">v</span>
+            <Image src="/avatar.jpg" alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-ember/70" />
             <span className="text-sm text-ink">Ask about me</span>
           </motion.button>
         )}
@@ -145,7 +146,7 @@ export function Chat() {
               className="flex items-center gap-3 border-b border-line px-4 pb-3 sm:pt-3"
               style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
             >
-              <span className="grid size-9 place-items-center rounded-full bg-ember font-serif text-lg text-bg italic">v</span>
+              <Image src="/avatar.jpg" alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-ember/70" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-ink">Ask about Vikas</p>
                 <p className="flex items-center gap-1.5 text-[11px] text-dim">
@@ -154,7 +155,7 @@ export function Chat() {
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="grid size-11 place-items-center rounded-full text-muted hover:bg-white/[0.06] hover:text-ink"
+                className="grid size-11 place-items-center rounded-full text-muted hover:bg-ink/[0.06] hover:text-ink"
                 aria-label="Close chat"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

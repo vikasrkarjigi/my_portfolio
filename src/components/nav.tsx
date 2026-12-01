@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { person } from "@/content/profile";
+import { ThemeToggle } from "./theme-toggle";
 import { openChat, openPalette } from "./ui";
 
 const links = [
@@ -52,11 +54,21 @@ export function Nav() {
         <nav
           aria-label="Main"
           className={`flex w-full max-w-5xl items-center justify-between rounded-full border px-3 py-2 transition-all duration-500 sm:px-4 ${
-            scrolled ? "border-line bg-bg/70 shadow-2xl shadow-black/40 backdrop-blur-xl" : "border-transparent"
+            scrolled ? "border-line bg-bg/70 shadow-[0_24px_60px_-28px_rgb(0_0_0/0.45)] backdrop-blur-xl" : "border-transparent"
           }`}
         >
-          <a href="#top" className="flex min-h-11 items-center gap-2.5 pl-1" aria-label="Back to top">
-            <span className="grid size-8 place-items-center rounded-full bg-ink font-serif text-lg italic text-bg">v</span>
+          <a href="#top" className="group flex min-h-11 items-center gap-2.5 pl-1" aria-label="Back to top">
+            <span className="relative">
+              <Image
+                src="/avatar.jpg"
+                alt=""
+                width={36}
+                height={36}
+                priority
+                className="size-9 rounded-full object-cover ring-2 ring-ember/60 ring-offset-2 ring-offset-bg transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-bg bg-mint" aria-hidden />
+            </span>
             <span className="hidden font-medium tracking-tight sm:inline">{person.shortName} Karjigi</span>
           </a>
 
@@ -70,7 +82,7 @@ export function Nav() {
                   }`}
                 >
                   {active === l.href && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]" />
+                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-ink/[0.07]" />
                   )}
                   {l.label}
                 </a>
@@ -94,6 +106,7 @@ export function Nav() {
               <span className="size-1.5 rounded-full bg-ember" />
               Ask my AI
             </button>
+            <ThemeToggle />
             <button
               onClick={() => setOpen(true)}
               className="grid size-11 place-items-center rounded-full border border-line md:hidden"

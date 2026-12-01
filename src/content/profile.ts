@@ -60,35 +60,21 @@ export type Job = {
   dates: string;
   place: string;
   blurb: string;
+  current?: boolean;
+  metric: { value: string; label: string };
   bullets: Bullet[];
   stack: string[];
 };
 
 export const jobs: Job[] = [
   {
-    company: "OpenAI",
-    title: "Data Specialist (Contract, via Apex Systems)",
-    dates: "Aug 2026 to Present",
-    place: "San Francisco, CA",
-    blurb: "Keeping robot sensor data clean enough to train on.",
-    bullets: [
-      {
-        text: "Built Python validation tooling on S3 for robot sensor data across 20+ collection sessions a week, cutting session retakes by 15%.",
-        roles: ["fde", "ds", "swe"],
-      },
-      {
-        text: "Built a TypeScript review app where an LLM flags protocol deviations and odd sensor readings before a human signs off, cutting manual QA time by 25% while keeping data integrity above 98%.",
-        roles: ["ai", "fde", "se", "swe"],
-      },
-    ],
-    stack: ["Python", "TypeScript", "AWS S3", "LLMs"],
-  },
-  {
     company: "PerkFlow",
     title: "AI Engineer",
     dates: "Feb 2026 to Present",
     place: "San Francisco, CA",
     blurb: "Agents, inference and experiments for an employee perks platform.",
+    current: true,
+    metric: { value: "97%", label: "grounded answers from the Slack agent" },
     bullets: [
       {
         text: "Led and mentored 3 engineers to ship a tool calling Slack agent over live company data, with tenant isolation and self loop protection, reaching 97% company grounded answers on a 403 query eval harness.",
@@ -110,11 +96,31 @@ export const jobs: Job[] = [
     stack: ["Python", "FastAPI", "vLLM", "Modal", "Azure OpenAI", "Slack API"],
   },
   {
+    company: "OpenAI",
+    title: "Data Specialist (Contract, via Apex Systems)",
+    dates: "Aug 2026 to Nov 2026",
+    place: "San Francisco, CA",
+    blurb: "Kept robot sensor data clean enough to train on.",
+    metric: { value: "25%", label: "less manual QA time" },
+    bullets: [
+      {
+        text: "Built Python validation tooling on S3 for robot sensor data across 20+ collection sessions a week, cutting session retakes by 15%.",
+        roles: ["fde", "ds", "swe"],
+      },
+      {
+        text: "Built a TypeScript review app where an LLM flags protocol deviations and odd sensor readings before a human signs off, cutting manual QA time by 25% while keeping data integrity above 98%.",
+        roles: ["ai", "fde", "se", "swe"],
+      },
+    ],
+    stack: ["Python", "TypeScript", "AWS S3", "LLMs"],
+  },
+  {
     company: "Illinois Institute of Technology",
     title: "Machine Learning Engineer",
     dates: "Jun 2025 to May 2026",
     place: "Chicago, IL",
     blurb: "Forecasting research on a GPU cluster.",
+    metric: { value: "62%", label: "faster training on four V100s" },
     bullets: [
       {
         text: "Scaled training to a 4 GPU Tesla V100 cluster with PyTorch DDP and CUDA, cutting training time 62% across six model families.",
@@ -137,6 +143,7 @@ export const jobs: Job[] = [
     dates: "Oct 2025 to Jan 2026",
     place: "Remote",
     blurb: "A clinical assistant where a wrong answer actually matters.",
+    metric: { value: "72%", label: "fewer hallucinations" },
     bullets: [
       {
         text: "Built an agentic clinical RAG assistant with LangGraph and Azure OpenAI over 8,000 guidelines ingested from S3 into Pinecone, cutting clinician time to answer by 60%, from 8 minutes to 3.2.",
@@ -155,6 +162,7 @@ export const jobs: Job[] = [
     dates: "Aug 2022 to Jul 2024",
     place: "Bengaluru, India",
     blurb: "Backend services and ML tooling for engineering teams.",
+    metric: { value: "15K", label: "requests a day at 99.9% uptime" },
     bullets: [
       {
         text: "Migrated a legacy batch reporting workflow off two on prem servers into containerized Python services on AWS, cutting processing time 85% and saving $40K a year.",
@@ -185,7 +193,7 @@ export const jobs: Job[] = [
   },
 ];
 
-export const earlier = [
+export const earlier: { title: string; org: string; note: string; href?: string }[] = [
   {
     title: "Graduate Teaching Assistant",
     org: "Illinois Institute of Technology",
@@ -195,6 +203,7 @@ export const earlier = [
     title: "Build Fellow, Data Science",
     org: "Open Avenues Foundation",
     note: "Built a computer vision pipeline that finds highlight moments in volleyball footage (88% F1) and cuts the reel automatically.",
+    href: "https://github.com/vikasrkarjigi/Automated-Sports-Content-Generation",
   },
 ];
 
@@ -205,6 +214,7 @@ export type Project = {
   story: string;
   results: { value: string; label: string }[];
   stack: string[];
+  links?: { code?: string; live?: string };
 };
 
 export const projects: Project[] = [
@@ -213,13 +223,14 @@ export const projects: Project[] = [
     tag: "First Place · Anthropic Claude Builders Hackathon 2026",
     oneLiner: "Five agents figure out why an industrial machine failed. None of them can touch the plant without passing a gate written in plain code.",
     story:
-      "Agents debate the incident and pull evidence through an MCP server with 8 tools, streaming every step live over SSE. Every tool call goes through a deterministic safety gateway the model cannot argue with.",
+      "Agents debate the incident over two rounds and pull evidence through a real MCP server, streaming every step live. Every tool call passes a deterministic safety gateway in Python that the model cannot override, and anything that acts in the world waits as a draft for a human.",
     results: [
-      { value: "5", label: "cooperating agents" },
-      { value: "4 / 4", label: "adversarial inputs blocked" },
-      { value: "82%", label: "verdict accuracy on 40 scenarios" },
+      { value: "5", label: "agents, two debate rounds" },
+      { value: "0", label: "false positives on legitimate calls" },
+      { value: "1st", label: "place, Best Overall" },
     ],
-    stack: ["Python", "FastAPI", "MCP", "Neo4j", "Next.js", "SSE"],
+    stack: ["Python", "FastAPI", "MCP", "Claude", "Next.js", "SSE"],
+    links: { code: "https://github.com/vikasrkarjigi/opslens-mcp", live: "https://opslens-mcp.vercel.app" },
   },
   {
     name: "Agentic Code Review Pipeline",
@@ -300,7 +311,7 @@ export const awards = [
     where: "Five recognitions in a row · Illinois Tech",
   },
   {
-    mark: "ΥΠΕ",
+    mark: "UPE",
     title: "Upsilon Pi Epsilon Inductee",
     where: "International honor society for computing",
   },
