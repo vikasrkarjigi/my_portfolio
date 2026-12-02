@@ -1,20 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { person } from "@/content/profile";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
+// Archivo's width axis gives the condensed display type; Plex Mono carries data and labels.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
 
 const description =
-  "AI Engineer building agents, RAG systems and LLM inference that hold up in production. Previously Boeing, Souloxy and PerkFlow; first place at the Anthropic Claude Builders Hackathon 2026.";
+  "AI Engineer at PerkFlow building agents, RAG systems and LLM inference that hold up in production. Previously OpenAI (contract), Souloxy and Boeing; first place at the Anthropic Claude Builders Hackathon 2026.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(person.site),
@@ -46,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080a",
+  themeColor: "#0f100d",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -69,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+      className={`${archivo.variable} ${plexMono.variable}`}
     >
       <head>
         {/* Apply the saved theme before first paint so there is no flash. Dark is the default. */}
