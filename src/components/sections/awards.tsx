@@ -1,33 +1,25 @@
 "use client";
 
 import { awards } from "@/content/profile";
-import { Reveal, SectionHeading } from "@/components/ui";
+import { Reveal, SectionHeading, SpotlightCard } from "@/components/ui";
 
 export function Awards() {
   return (
-    <section id="awards" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
-      <SectionHeading index="03" kicker="Honors" title="A few things I'm quietly proud of" aside={`${awards.length} entries`} />
-      <Reveal>
-        <div className="hidden grid-cols-[120px_1fr_1fr] gap-6 border-b border-ink pb-2 md:grid">
-          <span className="label !text-ink">Mark</span>
-          <span className="label !text-ink">Honor</span>
-          <span className="label !text-ink">Where</span>
-        </div>
-        <ol>
-          {awards.map((a, i) => (
-            <li
-              key={a.title}
-              className="group grid gap-2 border-b border-line py-6 transition-colors hover:bg-accent hover:text-accent-ink md:grid-cols-[120px_1fr_1fr] md:items-center md:gap-6 md:px-2"
-            >
-              <span className={`display ${i === 0 ? "text-7xl sm:text-8xl" : "text-5xl sm:text-6xl"} text-accent-text group-hover:text-accent-ink`}>
-                {a.mark}
-              </span>
-              <span className={`font-semibold tracking-tight ${i === 0 ? "text-2xl sm:text-3xl" : "text-xl"}`}>{a.title}</span>
-              <span className="text-sm leading-relaxed text-muted group-hover:text-accent-ink/75">{a.where}</span>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+    <section id="awards" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+      <SectionHeading index="03" kicker="Trophy shelf" title={<>A few things I&apos;m <em className="text-ember">quietly proud of</em></>} />
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {awards.map((a, i) => (
+          <Reveal key={a.title} delay={i * 0.05} className={i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}>
+            <SpotlightCard as="li" className={`flex h-full flex-col p-6 sm:p-7 ${i === 0 ? "bg-gradient-to-br from-ember/15 to-transparent" : ""}`}>
+              <span className={`font-serif leading-none text-ember ${i === 0 ? "text-8xl sm:text-9xl" : "text-5xl"}`}>{a.mark}</span>
+              <div className="mt-auto pt-8">
+                <p className={`font-medium tracking-tight text-ink ${i === 0 ? "text-2xl" : "text-lg"}`}>{a.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{a.where}</p>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))}
+      </ul>
     </section>
   );
 }
