@@ -84,7 +84,7 @@ export function CommandPalette() {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[90] flex items-start justify-center bg-black/60 px-4 pt-[14vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-start justify-center bg-black/50 px-4 pt-[14vh]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -97,7 +97,7 @@ export function CommandPalette() {
             animate={{ y: 0, scale: 1 }}
             exit={{ y: -10, scale: 0.98 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl"
+            className="w-full max-w-lg overflow-hidden border border-ink bg-bg shadow-[8px_8px_0_0_var(--accent)]"
           >
             <input
               ref={inputRef}
@@ -116,17 +116,17 @@ export function CommandPalette() {
                 } else if (e.key === "Enter") choose(filtered[i]);
               }}
               placeholder="Jump to a section, pick a role, copy email…"
-              className="w-full border-b border-line bg-transparent px-5 py-4 text-base text-ink outline-none placeholder:text-dim"
+              className="w-full border-b border-ink bg-transparent px-5 py-4 text-base text-ink outline-none placeholder:text-dim"
               aria-label="Search commands"
             />
-            <ul className="max-h-[50vh] overflow-y-auto p-2" role="listbox">
+            <ul className="max-h-[50vh] overflow-y-auto" role="listbox">
               {filtered.map((x, k) => (
                 <li key={x.label} role="option" aria-selected={k === i}>
                   <button
                     onMouseEnter={() => setI(k)}
                     onClick={() => choose(x)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm ${
-                      k === i ? "bg-ink/[0.07] text-ink" : "text-muted"
+                    className={`flex w-full items-center justify-between border-b border-line px-5 py-3 text-left text-sm ${
+                      k === i ? "bg-accent text-accent-ink" : "text-muted"
                     }`}
                   >
                     {x.label}

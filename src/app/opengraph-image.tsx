@@ -14,24 +14,26 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 72,
-          background: "radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,122,69,0.28), #08080a 70%)",
-          color: "#ededef",
-          fontFamily: "serif",
+          padding: 64,
+          background: "#0f100d",
+          color: "#ede9df",
+          fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: "#a1a1aa", fontFamily: "sans-serif" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 99, background: "#6ee7b7" }} />
-          Open to new roles · Happy to relocate
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#a7a398", borderBottom: "2px solid #ede9df", paddingBottom: 16 }}>
+          <span>FIELD REPORT · AI ENGINEER</span>
+          <span style={{ display: "flex", alignItems: "center", gap: 12, color: "#ede9df" }}>
+            <span style={{ width: 16, height: 16, background: "#c8f03c" }} />
+            OPEN TO NEW ROLES
+          </span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, lineHeight: 1.02, letterSpacing: -2, display: "flex", flexWrap: "wrap" }}>
-            I build AI that has to work on a&nbsp;<span style={{ color: "#ff7a45", fontStyle: "italic" }}>Monday morning.</span>
-          </div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 132, fontWeight: 900, lineHeight: 0.9, letterSpacing: -4 }}>
+          <span>VIKAS RAVIKUMAR</span>
+          <span>KARJIGI</span>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, fontFamily: "sans-serif" }}>
-          <span>Vikas Ravikumar Karjigi</span>
-          <span style={{ color: "#a1a1aa" }}>AI Engineer · 1st, Anthropic Claude Builders Hackathon 2026</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 30 }}>
+          <span style={{ background: "#c8f03c", color: "#0f100d", padding: "4px 12px" }}>Monday morning</span>
+          <span style={{ color: "#a7a398" }}>AI that works in production, not just in the demo.</span>
         </div>
       </div>
     ),

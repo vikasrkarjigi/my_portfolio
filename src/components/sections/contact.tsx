@@ -16,47 +16,63 @@ export function Contact() {
       window.location.href = `mailto:${person.email}`;
     }
   };
+  const [user, domain] = person.email.split("@");
 
   return (
-    <section id="contact" className="relative overflow-hidden px-4 py-28 sm:px-6 sm:py-40">
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[420px] w-[900px] max-w-[160vw] -translate-x-1/2 rounded-full bg-ember/15 blur-[120px]" />
-      <div className="mx-auto max-w-4xl text-center">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-dim">
-            <span className="text-ember">06</span> · Contact
+    <section id="contact" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+      <Reveal>
+        <div className="flex items-center justify-between border-t border-ink pt-3">
+          <p className="label !text-ink">
+            <span className="text-accent-text">06</span> / Contact
           </p>
-          <h2 className="mt-6 font-serif text-5xl leading-[0.95] tracking-tight text-ink sm:text-7xl lg:text-8xl">
-            Let&apos;s build something that works on <em className="text-ember">Monday</em>.
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-muted sm:text-lg">
-            I&apos;m open to AI Engineer, Data Scientist, Forward Deployed, Solutions and Software Engineer roles, and happy to
-            relocate. Email is the fastest way to reach me.
-          </p>
-        </Reveal>
+          <p className="label hidden sm:block">Email · LinkedIn · GitHub</p>
+        </div>
+        <h2 className="mt-8 max-w-4xl text-[2.4rem] leading-[0.95] font-semibold tracking-[-0.035em] sm:text-6xl">
+          Hiring for AI, data, forward deployed, solutions or software engineering? <span className="mark">Let&apos;s talk.</span>
+        </h2>
+        <p className="mt-5 max-w-xl text-muted">Open to new roles and happy to relocate. Email is the fastest way to reach me.</p>
+      </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
+      <Reveal delay={0.08}>
+        <button
+          onClick={copy}
+          aria-label={`Copy email address ${person.email}`}
+          className="group mt-12 block w-full border-y border-ink py-6 text-left transition-colors hover:bg-ink hover:text-bg"
+        >
+          <span className="label block group-hover:!text-bg/60">{copied ? "Copied to clipboard ✓" : "Click to copy"}</span>
+          <span
+            className="mt-2 block font-extrabold tracking-[-0.02em] break-all"
+            style={{ fontVariationSettings: '"wdth" 62', fontSize: "clamp(2.2rem, 8.4vw, 7.5rem)", lineHeight: 0.9 }}
+          >
+            {user}
+            <span className="text-accent-text group-hover:text-accent">@</span>
+            {domain}
+          </span>
+        </button>
+        <div className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-4">
+          {[
+            { label: "Email", href: `mailto:${person.email}` },
+            { label: "LinkedIn", href: person.linkedin },
+            { label: "GitHub", href: person.github },
+          ].map((l) => (
             <a
-              href={`mailto:${person.email}`}
-              className="flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-bg transition-transform active:scale-[0.98]"
+              key={l.label}
+              href={l.href}
+              target={l.href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="flex min-h-14 items-center justify-between bg-bg px-4 font-mono text-xs tracking-[0.08em] uppercase transition-colors hover:bg-accent hover:text-accent-ink"
             >
-              Email me
+              {l.label} <span>↗</span>
             </a>
-            <button
-              onClick={copy}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 font-mono text-xs text-ink transition-colors hover:bg-ink/[0.04]"
-              aria-live="polite"
-            >
-              {copied ? "Copied ✓" : person.email}
-            </button>
-          </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted">
-            <a href={person.linkedin} target="_blank" rel="noreferrer" className="min-h-11 py-3 hover:text-ink">LinkedIn ↗</a>
-            <a href={person.github} target="_blank" rel="noreferrer" className="min-h-11 py-3 hover:text-ink">GitHub ↗</a>
-            <button onClick={() => openChat()} className="min-h-11 py-3 hover:text-ink">Ask my AI ↗</button>
-          </div>
-        </Reveal>
-      </div>
+          ))}
+          <button
+            onClick={() => openChat()}
+            className="flex min-h-14 items-center justify-between bg-bg px-4 font-mono text-xs tracking-[0.08em] uppercase transition-colors hover:bg-accent hover:text-accent-ink"
+          >
+            Ask the report <span>↗</span>
+          </button>
+        </div>
+      </Reveal>
     </section>
   );
 }
