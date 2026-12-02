@@ -5,6 +5,8 @@ import { Chip, Reveal, SectionHeading, SpotlightCard } from "@/components/ui";
 import { AgentTrace } from "@/components/visuals/agent-trace";
 import { OpsLensDiagram } from "@/components/visuals/opslens-diagram";
 
+export const caseId = (name: string) => `case-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
 export function Projects() {
   const [featured, ...rest] = projects;
   return (
@@ -16,6 +18,7 @@ export function Projects() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Reveal className="lg:col-span-2">
+          <span id={caseId(featured.name)} className="block scroll-mt-28" />
           <SpotlightCard as="article" className="overflow-hidden">
             <div className="grid gap-0 lg:grid-cols-[1fr_1.1fr]">
               <div className="p-6 sm:p-9">
@@ -30,6 +33,7 @@ export function Projects() {
 
         {rest.map((p, i) => (
           <Reveal key={p.name} delay={i * 0.06} className={i === 0 ? "lg:col-span-2" : ""}>
+            <span id={caseId(p.name)} className="block scroll-mt-28" />
             <SpotlightCard as="article" className="h-full p-6 sm:p-8">
               <ProjectBody p={p} />
             </SpotlightCard>
@@ -50,6 +54,7 @@ export function Projects() {
       </Reveal>
 
       <Reveal className="mt-14">
+        <span id="open-source" className="block scroll-mt-28" />
         <div className="mb-5 flex items-end justify-between gap-4">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-dim">Open source, poke around</p>
           <a href="https://github.com/vikasrkarjigi" target="_blank" rel="noreferrer" className="flex min-h-11 items-center text-sm text-muted hover:text-ink">

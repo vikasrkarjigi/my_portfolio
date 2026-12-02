@@ -3,50 +3,50 @@
 /* Theme tokens. Dark is the default; [data-theme="light"] swaps every color. */
 :root,
 :root[data-theme="dark"] {
-  /* Obsidian & Champagne */
-  --bg: #07080b;
-  --surface: #0d0f14;
-  --surface-2: #14171e;
-  --line: rgb(236 230 218 / 0.08);
-  --line-strong: rgb(236 230 218 / 0.16);
-  --ink: #eeeae2;
-  --muted: #a3a1a8;
-  --dim: #6d6c75;
-  --ember: #d8bc8c; /* champagne accent */
-  --ember-soft: rgb(216 188 140 / 0.12);
-  --mint: #8fd3b6;
-  --sky: #a3b7ff;
-  --rose: #ee8f8f;
-  --amber: #e6c27c;
-  --grid: rgb(236 230 218 / 0.03);
-  --grain: 0.04;
+  /* Midnight Sapphire: sapphire navy base, sunlit gold accent, aurora teal for live signals */
+  --bg: #060a14;
+  --surface: #0b1222;
+  --surface-2: #111a2e;
+  --line: rgb(226 232 255 / 0.08);
+  --line-strong: rgb(226 232 255 / 0.16);
+  --ink: #eef1f7;
+  --muted: #a3acbf;
+  --dim: #6b7488;
+  --ember: #f2b663; /* sunlit gold */
+  --ember-soft: rgb(242 182 99 / 0.12);
+  --mint: #5ee6c8; /* aurora teal */
+  --sky: #8ab4ff;
+  --rose: #f08c9c;
+  --amber: #f6c86e;
+  --grid: rgb(226 232 255 / 0.03);
+  --grain: 0.035;
   --glow: 0.12;
-  --gild-a: #f3e2bf;
-  --gild-b: #a9864f;
+  --gild-a: #ffe2a8;
+  --gild-b: #c9892f;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  /* Ivory & Bronze */
-  --bg: #f6f3ee;
-  --surface: #fffdf9;
-  --surface-2: #eeeae2;
-  --line: rgb(21 22 26 / 0.09);
-  --line-strong: rgb(21 22 26 / 0.18);
-  --ink: #15161a;
-  --muted: #55565e;
-  --dim: #7a7a83;
-  --ember: #93703c; /* bronze accent */
-  --ember-soft: rgb(147 112 60 / 0.1);
-  --mint: #2c8a66;
-  --sky: #3b58cf;
-  --rose: #be3f49;
-  --amber: #946512;
-  --grid: rgb(0 0 0 / 0.04);
+  /* Cloud Dancer: Pantone 2026 soft white, navy ink, amber bronze accent, deep teal */
+  --bg: #f3f1ec;
+  --surface: #fbfaf7;
+  --surface-2: #e9e6df;
+  --line: rgb(16 26 51 / 0.1);
+  --line-strong: rgb(16 26 51 / 0.2);
+  --ink: #101a33;
+  --muted: #4a5368;
+  --dim: #737b8e;
+  --ember: #a35f0c; /* amber bronze */
+  --ember-soft: rgb(163 95 12 / 0.1);
+  --mint: #0f766e;
+  --sky: #2f55c7;
+  --rose: #be3a4f;
+  --amber: #92600e;
+  --grid: rgb(16 26 51 / 0.04);
   --grain: 0.03;
   --glow: 0.08;
-  --gild-a: #c9a468;
-  --gild-b: #7a5a2c;
+  --gild-a: #e0a955;
+  --gild-b: #8a5410;
   color-scheme: light;
 }
 
