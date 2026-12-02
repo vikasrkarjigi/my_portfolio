@@ -3,7 +3,7 @@
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-/* Technical figure: five agents fire tool calls; the deterministic gateway passes safe ones and stops the unsafe one. */
+/* Five agents fire tool calls; the deterministic gateway passes safe ones and stops the unsafe one. */
 export function OpsLensDiagram() {
   const reduce = useReducedMotion();
   const [animated, setAnimated] = useState(false);
@@ -12,33 +12,35 @@ export function OpsLensDiagram() {
   const tools = ["read_only_tools", "generate_capa_draft", "draft_requisition", "audit_log"];
   return (
     <figure>
-      <svg
-        viewBox="0 0 520 260"
-        className="h-auto w-full"
-        role="img"
-        aria-label="Five agents send tool calls through a safety gateway. Safe calls reach the MCP tools; an unsafe restart call is blocked."
-      >
+      <svg viewBox="0 0 520 260" className="h-auto w-full" role="img" aria-label="Five agents send tool calls through a safety gateway. Safe calls reach the MCP tools; an unsafe restart call is blocked.">
+        <defs>
+          <linearGradient id="gw" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" style={{ stopColor: "var(--ember)", stopOpacity: 0.25 }} />
+            <stop offset="1" style={{ stopColor: "var(--ember)", stopOpacity: 0.05 }} />
+          </linearGradient>
+        </defs>
+
         {ys.map((y, i) => (
           <g key={y}>
-            <path id={`p${i}`} d={`M 62 ${y} L 150 ${y} L 190 130 L 232 130`} fill="none" className="stroke-line-strong" />
-            <rect x="30" y={y - 15} width="32" height="30" className="fill-bg stroke-ink" />
-            <text x="46" y={y + 4} textAnchor="middle" className="fill-ink font-mono text-[11px]">
+            <path id={`p${i}`} d={`M 70 ${y} C 150 ${y}, 170 130, 232 130`} fill="none" className="stroke-line-strong" strokeDasharray="3 5" />
+            <circle cx="46" cy={y} r="17" className="fill-surface-2 stroke-line-strong" />
+            <text x="46" y={y + 4} textAnchor="middle" className="fill-muted font-mono text-[11px]">
               A{i + 1}
             </text>
           </g>
         ))}
 
-        <rect x="232" y="70" width="70" height="120" className="fill-accent" />
-        <text x="267" y="122" textAnchor="middle" className="fill-accent-ink font-mono text-[10px] font-medium">SAFETY</text>
-        <text x="267" y="136" textAnchor="middle" className="fill-accent-ink font-mono text-[10px] font-medium">GATEWAY</text>
-        <text x="267" y="156" textAnchor="middle" className="fill-accent-ink font-mono text-[9px] opacity-70">plain code</text>
+        <rect x="232" y="70" width="70" height="120" rx="14" fill="url(#gw)" className="stroke-ember" strokeOpacity="0.6" />
+        <text x="267" y="122" textAnchor="middle" className="fill-ember font-mono text-[10px]">SAFETY</text>
+        <text x="267" y="136" textAnchor="middle" className="fill-ember font-mono text-[10px]">GATEWAY</text>
+        <text x="267" y="156" textAnchor="middle" className="fill-dim font-mono text-[9px]">plain code</text>
 
         {tools.map((t, i) => {
           const y = 52 + i * 52;
           return (
             <g key={t}>
-              <path id={`t${i}`} d={`M 302 130 L 340 130 L 350 ${y} L 374 ${y}`} fill="none" className="stroke-line-strong" />
-              <rect x="374" y={y - 15} width="140" height="30" className="fill-bg stroke-ink" />
+              <path id={`t${i}`} d={`M 302 130 C 340 130, 350 ${y}, 380 ${y}`} fill="none" className="stroke-line-strong" strokeDasharray="3 5" />
+              <rect x="374" y={y - 15} width="140" height="30" rx="8" className="fill-surface-2 stroke-line-strong" />
               <text x="444" y={y + 4} textAnchor="middle" className="fill-ink font-mono text-[10.5px]">
                 {t}
               </text>
@@ -49,27 +51,27 @@ export function OpsLensDiagram() {
         {animated && (
           <>
             {[0, 1, 3, 4].map((i, k) => (
-              <rect key={`a${i}`} x="-3" y="-3" width="6" height="6" className="fill-sky">
+              <circle key={`a${i}`} r="3.5" className="fill-sky">
                 <animateMotion dur="2.4s" begin={`${k * 0.6}s`} repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear">
                   <mpath href={`#p${i}`} />
                 </animateMotion>
-              </rect>
+              </circle>
             ))}
             {[0, 1, 2, 3].map((i) => (
-              <rect key={`b${i}`} x="-3" y="-3" width="6" height="6" className="fill-accent-text">
+              <circle key={`b${i}`} r="3.5" className="fill-mint">
                 <animateMotion dur="2.4s" begin={`${i * 0.6 + 1.2}s`} repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear">
                   <mpath href={`#t${i}`} />
                 </animateMotion>
-              </rect>
+              </circle>
             ))}
-            <rect x="-4" y="-4" width="8" height="8" className="fill-signal">
-              <animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;0.94;0.94" keyTimes="0;0.55;1" calcMode="linear">
+            <circle r="4.5" className="fill-rose">
+              <animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;0.92;0.92" keyTimes="0;0.55;1" calcMode="linear">
                 <mpath href="#p2" />
               </animateMotion>
               <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.6;0.75;1" dur="3.2s" repeatCount="indefinite" />
-            </rect>
+            </circle>
             <g>
-              <text x="222" y="118" textAnchor="end" className="fill-signal font-mono text-[10px]">
+              <text x="216" y="122" textAnchor="end" className="fill-rose font-mono text-[10px]">
                 restart_asset ✕
               </text>
               <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.58;0.9;1" dur="3.2s" repeatCount="indefinite" />
@@ -77,10 +79,10 @@ export function OpsLensDiagram() {
           </>
         )}
       </svg>
-      <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] text-dim">
-        <span className="flex items-center gap-1.5"><span className="size-2 bg-sky" /> agent call</span>
-        <span className="flex items-center gap-1.5"><span className="size-2 bg-accent-text" /> allowed to MCP tool</span>
-        <span className="flex items-center gap-1.5"><span className="size-2 bg-signal" /> blocked by the gateway</span>
+      <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] text-dim">
+        <span><span className="text-sky">●</span> agent call</span>
+        <span><span className="text-mint">●</span> allowed to MCP tool</span>
+        <span><span className="text-rose">●</span> blocked by the gateway</span>
       </figcaption>
     </figure>
   );

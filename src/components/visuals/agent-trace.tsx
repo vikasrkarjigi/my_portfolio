@@ -50,9 +50,9 @@ const scenarios: { id: string; label: string; where: string; lines: Line[] }[] =
 const glyph: Record<Line["kind"], { sym: string; cls: string }> = {
   user: { sym: "›", cls: "text-ink" },
   tool: { sym: "→", cls: "text-sky" },
-  ok: { sym: "✓", cls: "text-accent-text" },
-  warn: { sym: "↻", cls: "text-sky" },
-  block: { sym: "■", cls: "text-signal" },
+  ok: { sym: "✓", cls: "text-mint" },
+  warn: { sym: "↻", cls: "text-amber" },
+  block: { sym: "■", cls: "text-rose" },
   note: { sym: "#", cls: "text-dim" },
 };
 
@@ -92,24 +92,27 @@ export function AgentTrace() {
   return (
     <div
       ref={ref}
-      className="relative w-full overflow-hidden border border-ink bg-surface"
+      className="relative w-full overflow-hidden rounded-3xl border border-line bg-surface/90 shadow-[0_40px_120px_-40px_rgb(255_122_69/0.35)] backdrop-blur"
     >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="truncate font-mono text-[11px] tracking-[0.08em] text-dim uppercase">Run log · {sc.where}</span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-accent-text uppercase">
-          <span className="size-2 animate-blink bg-accent" /> replay
+        <span className="size-2.5 rounded-full bg-ink/10" />
+        <span className="size-2.5 rounded-full bg-ink/10" />
+        <span className="size-2.5 rounded-full bg-ink/10" />
+        <span className="ml-2 truncate font-mono text-[11px] text-dim">trace · {sc.where}</span>
+        <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-mint">
+          <span className="size-1.5 animate-pulse-dot rounded-full bg-mint" /> live
         </span>
       </div>
 
-      <div className="no-scrollbar flex overflow-x-auto border-b border-line" role="tablist">
+      <div className="no-scrollbar flex gap-1 overflow-x-auto border-b border-line px-3 py-2" role="tablist">
         {scenarios.map((x, i) => (
           <button
             key={x.id}
             role="tab"
             aria-selected={i === s}
             onClick={() => pick(i)}
-            className={`min-h-11 shrink-0 border-r border-line px-4 font-mono text-[11px] transition-colors ${
-              i === s ? "bg-ink text-bg" : "text-dim hover:text-ink"
+            className={`min-h-9 shrink-0 rounded-full px-3 font-mono text-[11px] transition-colors ${
+              i === s ? "bg-ink/[0.08] text-ink" : "text-dim hover:text-muted"
             }`}
           >
             {x.label}
@@ -126,7 +129,7 @@ export function AgentTrace() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35 }}
-              className={`flex gap-3 py-1 ${l.kind === "note" ? "mt-2 border-t border-line pt-3" : ""}`}
+              className={`flex gap-3 py-1 ${l.kind === "note" ? "mt-2 border-t border-dashed border-line pt-3" : ""}`}
             >
               <span className={`w-3 shrink-0 ${glyph[l.kind].cls}`}>{glyph[l.kind].sym}</span>
               <span className="min-w-0">
@@ -135,14 +138,14 @@ export function AgentTrace() {
                 </span>
                 {l.meta && (
                   <span
-                    className={`ml-2 px-1.5 py-0.5 text-[11px] ${
+                    className={`ml-2 rounded px-1.5 py-0.5 text-[11px] ${
                       l.kind === "block"
-                        ? "bg-signal text-bg"
+                        ? "bg-rose/15 text-rose"
                         : l.kind === "ok"
-                          ? "bg-accent text-accent-ink"
+                          ? "bg-mint/10 text-mint"
                           : l.kind === "warn"
-                            ? "border border-sky text-sky"
-                            : "border border-line-strong text-dim"
+                            ? "bg-amber/10 text-amber"
+                            : "bg-ink/[0.05] text-dim"
                     }`}
                   >
                     {l.meta}
@@ -153,7 +156,7 @@ export function AgentTrace() {
           ))}
         </AnimatePresence>
         {shown < sc.lines.length && cursor && (
-          <span className="ml-6 inline-block h-4 w-2 translate-y-0.5 animate-blink bg-accent" />
+          <span className="ml-6 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-ember/80" />
         )}
       </div>
     </div>

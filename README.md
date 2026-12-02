@@ -26,24 +26,18 @@ This is the source for my portfolio. It is built for the people who read it most
 
 Everything on the page comes from a single typed content file, so the site, the on-page assistant and my resume always tell the same story.
 
-## Design: Field Report
-
-The site is designed as an engineering field report rather than a typical portfolio template: a strict Swiss grid, hairline rules instead of cards, square corners, and type doing the heavy lifting. One accent, an acid chartreuse, works as ink on the Graphite theme and as a highlighter on the Paper theme.
-
 ## Features
 
 | | |
 | --- | --- |
-| **Kinetic name** | The name is set in condensed capitals and fitted to the exact width of the page. Letters near the cursor lose weight, like a lens passing over type; touch screens get a single sweep. |
-| **Spec sheet hero** | Current role, past teams, focus, education and honors laid out like a data sheet, with key figures underneath. |
-| **Hiring lens** | Visitors pick the role they are hiring for (AI Engineer, Data Scientist, Forward Deployed, Solutions or Software Engineer). The chart and the log light up the evidence for that role and open the relevant entries. |
-| **Career chart** | A Gantt view of every role on a real timeline, including overlaps and the master's program, linked to an expandable ledger with a headline metric per role. |
-| **Case files** | Each project as a numbered case with results, stack and links. OpsLens includes an animated technical figure of its safety gateway, plus links to the live demo and code. |
-| **Run logs** | Step by step replays of three systems: a grounded Slack agent, a clinical guardrail and a blocked unsafe action. |
-| **Profile assistant** | "Ask the report": a transcript style chat that answers questions about my background only. Most answers come from local rules with no API call; anything else can fall back to Claude. |
-| **Dark and Paper themes** | Dark by default. The switch remembers the choice and wipes the new theme across the page. |
+| **Hiring lens** | Visitors pick the role they are hiring for (AI Engineer, Data Scientist, Forward Deployed, Solutions or Software Engineer) and the experience section highlights the evidence for that role. |
+| **Career index** | A sticky timeline on desktop that fills as you scroll, with a headline metric for every role. |
+| **Agent trace hero** | A live replay of three systems I built, showing tool calls, guardrail checks and a blocked unsafe action. |
+| **OpsLens diagram** | An animated architecture view of my hackathon winning multi agent system, with links to its live demo and code. |
+| **Profile assistant** | A chat that answers questions about my background only. Most answers come from local rules with no API call; anything else can fall back to Claude. |
+| **Light and dark themes** | Dark by default. The toggle remembers the choice and reveals the new theme as a circle from the button. |
 | **Command palette** | Press <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> to jump to a section, switch the lens, change theme or copy my email. |
-| **Mobile first** | Tested on iPhone, Android and desktop widths. Safe area aware, large tap targets, no horizontal scroll. |
+| **Mobile first** | Tested on iPhone, Android and desktop widths. Safe area aware, 44px tap targets, no horizontal scroll. |
 | **Accessible motion** | Every animation respects the reduced motion setting. |
 
 <p align="center">
@@ -59,7 +53,7 @@ The site is designed as an engineering field report rather than a typical portfo
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS 4 with theme tokens in CSS variables |
 | Motion | Framer Motion, View Transitions API for the theme switch |
-| Type | Archivo (variable width and weight) and IBM Plex Mono via `next/font` |
+| Fonts | Instrument Serif, Geist, Geist Mono via `next/font` |
 | Assistant | Rule engine in TypeScript, optional fallback through the Anthropic SDK |
 | Hosting | Vercel (production from `master`, previews for every branch) |
 
@@ -72,7 +66,7 @@ The site is designed as an engineering field report rather than a typical portfo
 └── src/
     ├── app/
     │   ├── api/chat/route.ts  Assistant fallback endpoint (rate limited, profile only)
-    │   ├── globals.css        Graphite and Paper theme tokens, type utilities, page wipe
+    │   ├── globals.css        Theme tokens for light and dark, grain, spotlight, theme reveal
     │   ├── layout.tsx         Fonts, SEO metadata, JSON-LD, no flash theme script
     │   ├── page.tsx           Composes the page from sections
     │   ├── icon.svg           Favicon
@@ -81,8 +75,8 @@ The site is designed as an engineering field report rather than a typical portfo
     │   ├── chat/              Assistant chat widget
     │   ├── layout/            Nav, footer, theme toggle, command palette
     │   ├── sections/          Hero, experience, projects, awards, about, toolbox, contact
-    │   ├── ui/                Reveal, section heading, chip
-    │   ├── visuals/           Kinetic name, career chart, run logs, OpsLens figure
+    │   ├── ui/                Reveal, spotlight card, section heading, chip
+    │   ├── visuals/           Agent trace and OpsLens diagram
     │   └── providers.tsx      Motion settings and hiring lens state
     ├── content/
     │   └── profile.ts         Single source of truth for every word and number on the site
