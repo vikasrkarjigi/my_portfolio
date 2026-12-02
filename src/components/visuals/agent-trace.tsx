@@ -92,7 +92,7 @@ export function AgentTrace() {
   return (
     <div
       ref={ref}
-      className="relative w-full overflow-hidden rounded-3xl border border-line bg-surface/90 shadow-[0_40px_120px_-40px_rgb(255_122_69/0.35)] backdrop-blur"
+      className="gild relative w-full overflow-hidden rounded-3xl bg-surface/90 shadow-[0_40px_120px_-50px_var(--ember)] backdrop-blur"
     >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <span className="size-2.5 rounded-full bg-ink/10" />

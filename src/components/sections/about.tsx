@@ -11,7 +11,7 @@ export function About() {
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <div className="relative mx-auto aspect-square w-full max-w-[340px]">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-ember/40 via-transparent to-sky/30 blur-2xl" />
+            <div className="gild absolute -inset-3 rounded-full" aria-hidden />
             <div className="relative h-full w-full overflow-hidden rounded-full border border-line-strong">
               <Image src="/images/portrait.jpg" alt="Portrait of Vikas Ravikumar Karjigi" fill sizes="340px" className="object-cover" />
             </div>

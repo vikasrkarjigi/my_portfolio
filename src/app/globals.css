@@ -3,44 +3,50 @@
 /* Theme tokens. Dark is the default; [data-theme="light"] swaps every color. */
 :root,
 :root[data-theme="dark"] {
-  --bg: #08080a;
-  --surface: #0f0f12;
-  --surface-2: #16161b;
-  --line: rgb(255 255 255 / 0.08);
-  --line-strong: rgb(255 255 255 / 0.14);
-  --ink: #ededef;
-  --muted: #a1a1aa;
-  --dim: #71717a;
-  --ember: #ff7a45;
-  --ember-soft: rgb(255 122 69 / 0.14);
-  --mint: #6ee7b7;
-  --sky: #7dd3fc;
-  --rose: #fb7185;
-  --amber: #fcd34d;
-  --grid: rgb(255 255 255 / 0.04);
-  --grain: 0.05;
-  --glow: 0.15;
+  /* Obsidian & Champagne */
+  --bg: #07080b;
+  --surface: #0d0f14;
+  --surface-2: #14171e;
+  --line: rgb(236 230 218 / 0.08);
+  --line-strong: rgb(236 230 218 / 0.16);
+  --ink: #eeeae2;
+  --muted: #a3a1a8;
+  --dim: #6d6c75;
+  --ember: #d8bc8c; /* champagne accent */
+  --ember-soft: rgb(216 188 140 / 0.12);
+  --mint: #8fd3b6;
+  --sky: #a3b7ff;
+  --rose: #ee8f8f;
+  --amber: #e6c27c;
+  --grid: rgb(236 230 218 / 0.03);
+  --grain: 0.04;
+  --glow: 0.12;
+  --gild-a: #f3e2bf;
+  --gild-b: #a9864f;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --surface-2: #efece6;
-  --line: rgb(20 20 25 / 0.09);
-  --line-strong: rgb(20 20 25 / 0.17);
-  --ink: #121214;
-  --muted: #4f4f57;
-  --dim: #74747d;
-  --ember: #e4561c;
-  --ember-soft: rgb(228 86 28 / 0.1);
-  --mint: #0f9f6e;
-  --sky: #0277b8;
-  --rose: #e11d48;
-  --amber: #b45309;
-  --grid: rgb(0 0 0 / 0.05);
+  /* Ivory & Bronze */
+  --bg: #f6f3ee;
+  --surface: #fffdf9;
+  --surface-2: #eeeae2;
+  --line: rgb(21 22 26 / 0.09);
+  --line-strong: rgb(21 22 26 / 0.18);
+  --ink: #15161a;
+  --muted: #55565e;
+  --dim: #7a7a83;
+  --ember: #93703c; /* bronze accent */
+  --ember-soft: rgb(147 112 60 / 0.1);
+  --mint: #2c8a66;
+  --sky: #3b58cf;
+  --rose: #be3f49;
+  --amber: #946512;
+  --grid: rgb(0 0 0 / 0.04);
   --grain: 0.03;
-  --glow: 0.1;
+  --glow: 0.08;
+  --gild-a: #c9a468;
+  --gild-b: #7a5a2c;
   color-scheme: light;
 }
 
@@ -62,17 +68,12 @@
 }
 
 @theme {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
 
-  --animate-marquee: marquee 40s linear infinite;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
   @keyframes pulse-dot {
     0%, 100% { box-shadow: 0 0 0 0 rgb(110 231 183 / 0.6); }
     50% { box-shadow: 0 0 0 6px rgb(110 231 183 / 0); }
@@ -115,15 +116,6 @@
   z-index: 60;
   opacity: var(--grain);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
 }
 
 /* Cards light up where the pointer is (set by SpotlightCard). */
@@ -171,4 +163,51 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Gilded hairline: a champagne gradient border drawn with a mask, so it follows any radius. */
+.gild {
+  position: relative;
+}
+.gild::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, var(--gild-a), transparent 35%, transparent 65%, var(--gild-b));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.gild:hover::after {
+  opacity: 1;
+}
+
+/* Champagne button fill. */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gild-a), var(--ember) 45%, var(--gild-b));
+  color: #0b0b0d;
+}
+
+/* 3D tilt set by SpotlightCard (pointer devices only). */
+.tilt {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
+  will-change: transform;
+}
+
+/* Cormorant reads best a touch heavier at display sizes. */
+.font-serif { font-weight: 500; letter-spacing: -0.01em; }
+
+/* Champagne gradient text for figures. */
+.text-gold {
+  background: linear-gradient(160deg, var(--gild-a), var(--ember) 50%, var(--gild-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

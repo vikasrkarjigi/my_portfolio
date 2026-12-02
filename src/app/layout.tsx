@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Cormorant_Garamond, JetBrains_Mono, Manrope } from "next/font/google";
 import { person } from "@/content/profile";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-const instrument = Instrument_Serif({
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-instrument",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
 const description =
-  "AI Engineer building agents, RAG systems and LLM inference that hold up in production. Previously Boeing, Souloxy and PerkFlow; first place at the Anthropic Claude Builders Hackathon 2026.";
+  "AI Engineer at PerkFlow building agents, RAG systems and LLM inference that hold up in production. Previously OpenAI (contract), Souloxy and Boeing; first place at the Anthropic Claude Builders Hackathon 2026.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(person.site),
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080a",
+  themeColor: "#07080b",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+      className={`${manrope.variable} ${jetbrains.variable} ${cormorant.variable}`}
     >
       <head>
         {/* Apply the saved theme before first paint so there is no flash. Dark is the default. */}
