@@ -2,9 +2,15 @@
 
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { jobs, person, stats } from "@/content/profile";
-import { AgentTrace } from "@/components/visuals/agent-trace";
+import { person, stats } from "@/content/profile";
+import dynamic from "next/dynamic";
 import { openChat } from "@/lib/events";
+
+// WebGL only runs in the browser; the scene loads after the page is interactive.
+const Constellation = dynamic(() => import("@/components/visuals/constellation"), {
+  ssr: false,
+  loading: () => <div className="h-full w-full" />,
+});
 
 const rise = (d: number) => ({
   initial: { opacity: 0, y: 28, filter: "blur(8px)" },
@@ -14,60 +20,68 @@ const rise = (d: number) => ({
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36">
-      <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[900px] max-w-[160vw] -translate-x-1/2 rounded-full bg-ember/15 blur-[120px]" />
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-32">
+      {/* A soft stage light behind the 3D scene; no grid, no blobs. */}
+      <div className="pointer-events-none absolute top-0 right-0 -z-10 h-[760px] w-[760px] max-w-full bg-[radial-gradient(closest-side,var(--ember-soft),transparent)] opacity-80" />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
         <div>
           <motion.p
             {...rise(0)}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1.5 text-xs text-muted backdrop-blur"
+            className="gild mb-7 inline-flex items-center gap-2.5 rounded-full bg-surface/60 px-3.5 py-1.5 text-xs text-muted"
           >
             <span className="size-1.5 animate-pulse-dot rounded-full bg-mint" />
             {person.status}
           </motion.p>
 
+          <motion.p {...rise(0.04)} className="mb-3 font-mono text-[11px] tracking-[0.22em] text-dim uppercase">
+            {person.name} · AI Engineer
+          </motion.p>
+
           <motion.h1
             {...rise(0.08)}
-            className="font-serif text-[3.1rem] leading-[0.95] tracking-tight text-ink sm:text-7xl lg:text-[5.4rem]"
+            className="font-serif text-[3.2rem] leading-[0.98] tracking-tight text-ink sm:text-7xl lg:text-[5.2rem]"
           >
             I build AI that has to work on a <em className="text-ember">Monday morning</em>, not just in the demo.
           </motion.h1>
 
           <motion.p {...rise(0.18)} className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Hi, I&apos;m <span className="text-ink">{person.name}</span>. I&apos;m an AI Engineer who ships agents, retrieval
-            systems and self hosted models, and I build the evals and guardrails that make them safe to rely on.
+            I ship agents, retrieval systems and self hosted models, and I build the evals and guardrails that make them safe
+            to rely on. Today at <span className="text-ink">PerkFlow</span>; before that OpenAI, Souloxy, Illinois Tech and
+            Boeing.
           </motion.p>
 
           <motion.div {...rise(0.26)} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href="#work"
-              className="group flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-bg transition-transform active:scale-[0.98]"
+              className="btn-gold group flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold shadow-[0_10px_40px_-12px_var(--ember)] transition-transform active:scale-[0.98]"
             >
               See what I&apos;ve shipped
               <span className="transition-transform group-hover:translate-x-0.5">→</span>
             </a>
             <button
               onClick={() => openChat()}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-sm text-ink transition-colors hover:bg-ink/[0.04]"
+              className="gild flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm text-ink transition-colors hover:bg-ink/[0.04]"
             >
-              <span className="size-1.5 rounded-full bg-ember" />
               Ask my AI anything about me
             </button>
           </motion.div>
         </div>
 
-        <motion.div {...rise(0.32)}>
-          <AgentTrace />
-          <p className="mt-3 text-center font-mono text-[11px] text-dim">
-            A replay of systems I built. Tap a tab to switch.
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.4, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="relative -mx-4 h-[360px] sm:mx-0 sm:h-[460px] lg:h-[560px]"
+        >
+          <Constellation />
+          <p className="pointer-events-none absolute right-0 bottom-2 left-0 text-center font-mono text-[10.5px] tracking-[0.12em] text-dim uppercase">
+            Five practices, one production core · hover an orb
           </p>
         </motion.div>
       </div>
 
       <Stats />
-      <Marquee />
     </section>
   );
 }
@@ -98,7 +112,7 @@ function CountUp({ to, prefix = "", suffix = "" }: { to: number; prefix?: string
 function Stats() {
   return (
     <div className="mx-auto mt-20 max-w-6xl px-4 sm:mt-28 sm:px-6">
-      <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border border-line lg:grid-cols-4">
+      <dl className="gild grid grid-cols-2 overflow-hidden rounded-3xl lg:grid-cols-4">
         {stats.map((s, i) => (
           <div
             key={s.label}
@@ -107,30 +121,13 @@ function Stats() {
             } ${i === 1 ? "lg:border-r" : ""}`}
           >
             <dt className="sr-only">{s.label}</dt>
-            <dd className="font-serif text-5xl leading-none text-ink sm:text-6xl">
+            <dd className="text-gold font-serif text-5xl leading-none sm:text-6xl">
               <CountUp to={s.value} prefix={s.prefix} suffix={s.suffix} />
             </dd>
             <p className="mt-3 text-[13px] leading-snug text-muted sm:text-sm">{s.label}</p>
           </div>
         ))}
       </dl>
-    </div>
-  );
-}
-
-function Marquee() {
-  const names = [...jobs.map((j) => j.company), "Anthropic Claude Builders Hackathon · 1st", "HackWithChicago · 2nd"];
-  const row = [...names, ...names];
-  return (
-    <div className="relative mt-14 overflow-hidden border-y border-line py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-      <div className="flex w-max animate-marquee gap-12 whitespace-nowrap pr-12">
-        {row.map((n, i) => (
-          <span key={i} className="flex items-center gap-12 font-serif text-2xl text-dim italic sm:text-3xl">
-            {n}
-            <span className="text-ember not-italic">✦</span>
-          </span>
-        ))}
-      </div>
     </div>
   );
 }

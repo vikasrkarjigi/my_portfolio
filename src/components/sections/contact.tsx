@@ -19,7 +19,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden px-4 py-28 sm:px-6 sm:py-40">
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[420px] w-[900px] max-w-[160vw] -translate-x-1/2 rounded-full bg-ember/15 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[620px] w-[900px] max-w-full -translate-x-1/2 bg-[radial-gradient(closest-side,var(--ember-soft),transparent)]" />
       <div className="mx-auto max-w-4xl text-center">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-dim">
@@ -38,7 +38,7 @@ export function Contact() {
           <div className="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
             <a
               href={`mailto:${person.email}`}
-              className="flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-bg transition-transform active:scale-[0.98]"
+              className="btn-gold flex min-h-12 items-center justify-center rounded-full px-7 text-sm font-semibold transition-transform active:scale-[0.98]"
             >
               Email me
             </a>

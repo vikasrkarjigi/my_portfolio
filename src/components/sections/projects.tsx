@@ -2,6 +2,7 @@
 
 import { openSource, projects, type Project } from "@/content/profile";
 import { Chip, Reveal, SectionHeading, SpotlightCard } from "@/components/ui";
+import { AgentTrace } from "@/components/visuals/agent-trace";
 import { OpsLensDiagram } from "@/components/visuals/opslens-diagram";
 
 export function Projects() {
@@ -35,6 +36,18 @@ export function Projects() {
           </Reveal>
         ))}
       </div>
+
+      <Reveal className="mt-16 grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p className="font-mono text-xs tracking-[0.2em] text-dim uppercase">Run logs</p>
+          <h3 className="mt-3 font-serif text-4xl leading-tight">Three systems, replayed step by step.</h3>
+          <p className="mt-3 leading-relaxed text-muted">
+            A Slack agent grounding its answer, a clinical guardrail catching an unsupported claim, and the OpsLens gateway refusing
+            a restart. Pick a log to watch it run.
+          </p>
+        </div>
+        <AgentTrace />
+      </Reveal>
 
       <Reveal className="mt-14">
         <div className="mb-5 flex items-end justify-between gap-4">
