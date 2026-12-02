@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 
-const THEME_COLOR: Record<Theme, string> = { dark: "#07080b", light: "#f6f3ee" };
+const THEME_COLOR: Record<Theme, string> = { dark: "#060a14", light: "#f3f1ec" };
 
 export function setTheme(next: Theme, origin?: { x: number; y: number }) {
   const root = document.documentElement;

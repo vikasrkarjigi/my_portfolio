@@ -28,7 +28,7 @@ Everything on the page comes from a single typed content file, so the site, the 
 
 ## Design
 
-Obsidian and Champagne on the dark theme, Ivory and Bronze on the light one. Gilded hairlines, 3D tilting cards and a real WebGL centerpiece, with type set in Cormorant Garamond and Manrope.
+**Midnight Sapphire** on the dark theme (sapphire navy, sunlit gold, aurora teal) and **Cloud Dancer** on the light theme (Pantone 2026 soft white, navy ink, amber bronze). Gold is kept to accents, navy carries trust, teal marks live signals. Gilded hairlines, 3D tilting cards and a WebGL centerpiece, with type set in Cormorant Garamond and Manrope.
 
 ## Features
 
@@ -36,7 +36,8 @@ Obsidian and Champagne on the dark theme, Ivory and Bronze on the light one. Gil
 | --- | --- |
 | **Hiring lens** | Visitors pick the role they are hiring for (AI Engineer, Data Scientist, Forward Deployed, Solutions or Software Engineer) and the experience section highlights the evidence for that role. |
 | **Career index** | A sticky timeline on desktop that fills as you scroll, with a headline metric for every role. Cards tilt in 3D under the cursor. |
-| **3D hero** | An interactive WebGL constellation: five glass orbs (Agents, RAG, Evals, Inference, Guardrails) orbit a faceted champagne core. It follows the cursor, drags to rotate, labels orbs on hover, pauses off screen and falls back gracefully without WebGL. |
+| **3D portfolio case** | An interactive WebGL case holding project cards like files, with gold icon callouts and leader lines around it. Hover lifts a card out, click jumps to the project. Pauses off screen and falls back gracefully without WebGL. |
+| **How I work pipeline** | Scope, Build, Evaluate, Guard, Ship as a model pipeline with a signal pulse moving through the stages. |
 | **Run logs** | Step by step replays of three systems I built: a grounded Slack agent, a clinical guardrail and a blocked unsafe action. |
 | **OpsLens diagram** | An animated architecture view of my hackathon winning multi agent system, with links to its live demo and code. |
 | **Profile assistant** | A chat that answers questions about my background only. Most answers come from local rules with no API call; anything else can fall back to Claude. |
@@ -81,7 +82,7 @@ Obsidian and Champagne on the dark theme, Ivory and Bronze on the light one. Gil
     │   ├── layout/            Nav, footer, theme toggle, command palette
     │   ├── sections/          Hero, experience, projects, awards, about, toolbox, contact
     │   ├── ui/                Reveal, spotlight card, section heading, chip
-    │   ├── visuals/           3D constellation, run logs, OpsLens diagram
+    │   ├── visuals/           3D portfolio case, run logs, OpsLens diagram
     │   └── providers.tsx      Motion settings and hiring lens state
     ├── content/
     │   └── profile.ts         Single source of truth for every word and number on the site
